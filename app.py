@@ -1221,25 +1221,20 @@ class PurifDataApp(QMainWindow):
     # --------------------------------------------------
     # GEMINI AI ANALYSIS
     # --------------------------------------------------
-
     def start_ai_analysis(self):
-
         if not self.is_valid_dataset():
-
             self.ai_output.setPlainText(
                 "Please select a valid dataset."
             )
             return
 
         if not self.assessment_completed:
-
             self.ai_output.setPlainText(
                 "Complete quality assessment first."
             )
             return
 
         if not self.current_session_id:
-
             self.ai_output.setPlainText(
                 "No active database session."
             )
@@ -1248,25 +1243,17 @@ class PurifDataApp(QMainWindow):
         if self.ai_worker and self.ai_worker.isRunning():
             return
 
-        # Check whether Gemini API key exists
         api_key = get_api_key()
 
-        if not api_key:
-
+        if True:
             dialog = QInputDialog(self)
-
-            dialog.setWindowTitle(
-                "Gemini API Configuration"
-            )
-
+            dialog.setWindowTitle("Gemini API Key Setup")
             dialog.setLabelText(
-                "Paste your Gemini API key:\n\n"
-                "Get your API key from Google AI Studio."
+                "Paste your Gemini API key below.\n"
+                "Use Ctrl+V to paste.\n"
+                "The key will be saved locally."
             )
-
-            # Visible input field supports Ctrl + V
-            dialog.setTextEchoMode(QLineEdit.Normal)
-
+            dialog.setTextEchoMode(QLineEdit.Password)
             dialog.setOkButtonText("Save API Key")
             dialog.setCancelButtonText("Cancel")
 
@@ -1276,32 +1263,21 @@ class PurifDataApp(QMainWindow):
             api_key = dialog.textValue().strip()
 
             if not api_key:
-
                 QMessageBox.warning(
                     self,
                     "API Key Required",
-                    "Please enter your Gemini API key."
+                    "Please enter a Gemini API key."
                 )
                 return
 
-            # Save API key locally
             if not save_api_key(api_key):
-
                 QMessageBox.critical(
                     self,
-                    "Configuration Error",
+                    "Save Failed",
                     "Could not save the API key locally."
                 )
                 return
 
-            QMessageBox.information(
-                self,
-                "Configuration Successful",
-                "Gemini API key saved successfully.\n\n"
-                "You can now generate AI analysis."
-            )
-
-        # Start Gemini analysis
         self.ai_btn.setEnabled(False)
         self.ai_btn.setText("Analyzing...")
 
